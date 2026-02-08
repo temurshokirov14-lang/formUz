@@ -1,0 +1,15 @@
+{
+  "name": "FormaUz",
+  "short_name": "FormaUz",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b0f1f",
+  "theme_color": "#0bb2a8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

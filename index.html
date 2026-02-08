@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0bb2a8" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>FormaUz</title>
+  </head>
+  <body>
+    <noscript>FormaUz ishlashi uchun JavaScript yoqilgan bo‘lishi kerak.</noscript>
+    <div class="ambient">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="FormaUz">
+        <span class="logo-mark"></span>
+        <span class="brand-text">FormaUz</span>
+      </a>
+      <nav class="nav">
+        <a href="#home" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="#dashboard" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="#calc" data-i18n="nav_calc">Hisob-kitob</a>
+        <a href="#steps" data-i18n="nav_steps">Qadamlar</a>
+        <a href="#exercises" data-i18n="nav_exercises">Mashqlar</a>
+        <a href="#videos" data-i18n="nav_videos">Videolar</a>
+        <a href="#food" data-i18n="nav_food">Oziq-ovqat</a>
+        <a href="#progress" data-i18n="nav_progress">Progress</a>
+        <a href="#reminders" data-i18n="nav_reminders">Eslatmalar</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="lang-switch">
+          <button class="pill" id="langUz" type="button">UZ</button>
+          <button class="pill" id="langRu" type="button">RU</button>
+        </div>
+        <button class="pill" id="themeToggle" type="button" aria-label="Theme">
+          <span class="dot"></span>
+          <span class="label">Mode</span>
+        </button>
+        <div class="user-pill" id="userGreeting">Guest</div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="home" class="section hero reveal">
+        <div class="hero-content">
+          <p class="eyebrow">FormaUz</p>
+          <h1 data-i18n="hero_title">FormaUz — real vaqtli fitnes va kaloriyalar platformasi</h1>
+          <p class="lead" data-i18n="hero_subtitle">
+            Shaxsiy reja, pedometr, mashqlar, ovqat kaloriyalari va AI yordamchi — hammasi
+            telefoningizda.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#auth" data-i18n="hero_cta_primary">Boshlash</a>
+            <a class="btn ghost" href="#dashboard" data-i18n="hero_cta_secondary">Demo ko‘rish</a>
+          </div>
+          <div class="live-row">
+            <div class="live-card">
+              <span data-i18n="live_today">Bugun</span>
+              <strong id="liveDate">—</strong>
+            </div>
+            <div class="live-card">
+              <span data-i18n="live_week">Hafta</span>
+              <strong id="liveWeek">—</strong>
+            </div>
+            <div class="live-card">
+              <span data-i18n="live_weather">Ob-havo</span>
+              <strong id="liveWeather">—</strong>
+            </div>
+            <div class="live-card">
+              <span data-i18n="live_status">Holat</span>
+              <strong id="liveStatus">—</strong>
+            </div>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="stat-card">
+            <h3 data-i18n="dash_plan">Kaloriya reja</h3>
+            <p id="heroPlan">—</p>
+          </div>
+          <div class="stat-card">
+            <h3 data-i18n="dash_water">Suv me’yori</h3>
+            <p id="heroWater">—</p>
+          </div>
+          <div class="stat-card">
+            <h3 data-i18n="dash_steps">Qadamlar</h3>
+            <p id="heroSteps">—</p>
+          </div>
+          <div class="stat-card">
+            <h3 data-i18n="dash_calories_eaten">Bugungi kaloriya</h3>
+            <p id="heroCalories">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="auth" class="section reveal">
+        <div class="section-title">
+          <h2 data-i18n="auth_title">Kirish va Ro‘yxatdan o‘tish</h2>
+          <p data-i18n="auth_subtitle">Gmail bilan ro‘yxatdan o‘ting va profilingizni saqlang.</p>
+        </div>
+        <div class="auth-grid">
+          <div class="auth-card">
+            <div class="tab-row">
+              <button class="tab active" data-tab="login" data-i18n="login_tab">Kirish</button>
+              <button class="tab" data-tab="register" data-i18n="register_tab">Ro‘yxat</button>
+            </div>
+            <form id="loginForm" class="form">
+              <label>
+                <span data-i18n="email_label">Gmail</span>
+                <input id="loginEmail" type="email" autocomplete="email" required />
+              </label>
+              <label>
+                <span data-i18n="password_label">Parol</span>
+                <input id="loginPassword" type="password" autocomplete="current-password" required />
+              </label>
+              <button class="btn primary" type="submit" data-i18n="login_btn">Kirish</button>
+            </form>
+            <form id="registerForm" class="form hidden">
+              <label>
+                <span data-i18n="name_label">Ism</span>
+                <input id="regName" type="text" autocomplete="name" required />
+              </label>
+              <label>
+                <span data-i18n="email_label">Gmail</span>
+                <input id="regEmail" type="email" autocomplete="email" required />
+              </label>
+              <label>
+                <span data-i18n="password_label">Parol</span>
+                <input id="regPassword" type="password" autocomplete="new-password" required />
+              </label>
+              <label>
+                <span data-i18n="gender_label">Jins</span>
+                <select id="regGender" required>
+                  <option value="male" data-i18n="male_label">Erkak</option>
+                  <option value="female" data-i18n="female_label">Ayol</option>
+                </select>
+              </label>
+              <button class="btn primary" type="submit" data-i18n="register_btn">Ro‘yxatdan o‘tish</button>
+              <div class="otp hidden" id="otpWrap">
+                <label>
+                  <span data-i18n="otp_label">Tasdiqlash kodi</span>
+                  <input id="otpInput" type="text" inputmode="numeric" maxlength="6" />
+                </label>
+                <button class="btn ghost" type="button" id="verifyOtp" data-i18n="verify_btn">
+                  Tasdiqlash
+                </button>
+                <p class="hint" id="otpHint"></p>
+              </div>
+            </form>
+            <div class="auth-msg" id="authMsg" aria-live="polite"></div>
+          </div>
+          <div class="auth-info">
+            <div class="info-card">
+              <h3 data-i18n="remembered_note">Ma’lumotlar qurilmada saqlanadi.</h3>
+              <p data-i18n="auth_demo_note">
+                FormaUz demo rejimida Gmail tasdiqlash kodini ekranda ko‘rsatadi. To‘liq email
+                yuborish uchun server integratsiyasi kerak.
+              </p>
+              <button class="btn ghost" id="logoutBtn" type="button" data-i18n="logout_btn">
+                Chiqish
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section reveal">
+        <div class="section-title">
+          <h2 data-i18n="dashboard_title">Kundalik Dashboard</h2>
+          <p data-i18n="dashboard_subtitle">
+            Rejangiz, qadamlaringiz va ovqat kaloriyalari real vaqtli.
+          </p>
+        </div>
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3 data-i18n="dash_plan">Kaloriya reja</h3>
+            <p class="value" id="dashPlan">—</p>
+            <span class="muted" id="dashBmr">BMR: —</span>
+          </div>
+          <div class="card">
+            <h3 data-i18n="dash_water">Suv me’yori</h3>
+            <p class="value" id="dashWater">—</p>
+            <span class="muted" id="dashWaterHint">—</span>
+          </div>
+          <div class="card">
+            <h3 data-i18n="dash_steps">Qadamlar</h3>
+            <p class="value" id="dashSteps">—</p>
+            <span class="muted" id="dashDistance">—</span>
+          </div>
+          <div class="card">
+            <h3 data-i18n="dash_burn">Yoqilgan kaloriya</h3>
+            <p class="value" id="dashBurn">—</p>
+            <span class="muted" id="dashBurnHint">—</span>
+          </div>
+          <div class="card wide">
+            <h3 data-i18n="dash_calories_eaten">Bugungi kaloriya</h3>
+            <div class="inline-inputs">
+              <input id="logCalories" type="number" min="0" placeholder="1200" />
+              <input id="logWeight" type="number" min="0" placeholder="70" />
+              <button class="btn primary" id="saveLog" type="button" data-i18n="dash_log_btn">
+                Saqlash
+              </button>
+            </div>
+            <div class="inline-hints">
+              <span data-i18n="dash_log_calories">Bugungi kaloriya (kcal)</span>
+              <span data-i18n="dash_log_weight">Vazn (kg)</span>
+            </div>
+          </div>
+          <div class="card wide">
+            <h3 data-i18n="dash_reco_title">Shaxsiy tavsiyalar</h3>
+            <ul class="reco-list" id="recoList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="calc" class="section reveal">
+        <div class="section-title">
+          <h2 data-i18n="calc_title">Aqlli hisob-kitob</h2>
+          <p data-i18n="calc_subtitle">BMR, TDEE, vazn tashlash rejasi va suv normasi.</p>
+        </div>
+        <div class="calc-grid">
+          <form id="calcForm" class="form">
+            <label>
+              <span data-i18n="height_label">Bo‘y (sm)</span>
+              <input id="heightInput" type="number" min="120" max="220" required />
+            </label>
+            <label>
+              <span data-i18n="weight_label">Vazn (kg)</span>
+              <input id="weightInput" type="number" min="30" max="250" required />
+            </label>
+            <label>
+              <span data-i18n="age_label">Yosh</span>
+              <input id="ageInput" type="number" min="12" max="90" required />
+            </label>
+            <label>
+              <span data-i18n="gender_label">Jins</span>
+              <select id="genderInput" required>
+                <option value="male" data-i18n="male_label">Erkak</option>
+                <option value="female" data-i18n="female_label">Ayol</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="activity_label">Faollik</span>
+              <select id="activityInput">
+                <option value="1.2" data-i18n="activity_sedentary">Kam harakat</option>
+                <option value="1.375" data-i18n="activity_light">Yengil</option>
+                <option value="1.55" data-i18n="activity_moderate">O‘rtacha</option>
+                <option value="1.725" data-i18n="activity_active">Faol</option>
+                <option value="1.9" data-i18n="activity_very">Juda faol</option>
+              </select>
+            </label>
+          </form>
+          <div class="calc-results">
+            <div class="result-card">
+              <h3 data-i18n="bmr_label">BMR (kcal)</h3>
+              <p id="bmrResult">—</p>
+            </div>
+            <div class="result-card">
+              <h3 data-i18n="tdee_label">TDEE (kcal)</h3>
+              <p id="tdeeResult">—</p>
+            </div>
+            <div class="result-card">
+              <h3 data-i18n="loss_label">Vazn tashlash reja</h3>
+              <p id="lossResult">—</p>
+            </div>
+            <div class="result-card">
+              <h3 data-i18n="water_label">Suv (L/kun)</h3>
+              <p id="waterResult">—</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="steps" class="section reveal">
+        <div class="section-title">
+          <h2 data-i18n="steps_title">Real vaqtli pedometr</h2>
+          <p data-i18n="steps_subtitle">
+            Telefon harakati asosida qadamlar, masofa va kaloriya.
+          </p>
+        </div>
+        <div class="steps-grid">
+          <div class="card">
+            <div class="btn-row">
+              <button class="btn primary" id="startPedometer" type="button" data-i18n="steps_start">
+                Boshlash
+              </button>
+              <button class="btn ghost" id="stopPedometer" type="button" data-i18n="steps_stop">
+                To‘xtatish
+              </button>
+              <button class="btn ghost" id="addSteps" type="button" data-i18n="steps_add">
+                Qo‘lda +100
+              </button>
+              <button class="btn ghost" id="resetSteps" type="button" data-i18n="steps_reset">
+                Nolga tushirish
+              </button>
+            </div>
+            <div class="steps-stats">
+              <div>
+                <span data-i18n="steps_total">Jami qadamlar</span>
+                <strong id="stepsTotal">0</strong>
+              </div>
+              <div>
+                <span data-i18n="steps_distance">Masofa</span>
+                <strong id="stepsDistance">0 m</strong>
+              </div>
+              <div>
+                <span data-i18n="steps_calories">Yoqilgan kcal</span>
+                <strong id="stepsCalories">0</strong>
+              </div>
+            </div>
+            <p class="hint" id="pedometerHint"></p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="dash_reco_title">Shaxsiy tavsiyalar</h3>
+            <p id="stepsCoach">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="exercises" class="section reveal">
+        <div class="section-title">
+          <h2 data-i18n="exercises_title">Vazn tashlash mashqlari</h2>
+          <p data-i18n="exercises_subtitle">30+ mashq, animatsiyali kartalar va taymer.</p>
+        </div>
+        <div class="exercises-grid" id="exerciseGrid"></div>
+        <div class="exercise-player card" id="exercisePlayer">
+          <div>
+            <h3 data-i18n="exercise_player_title">Mashq pleyeri</h3>
+            <p id="playerName">—</p>
+            <p class="muted" id="playerMeta">—</p>
+          </div>
+          <div class="player-controls">
+            <div class="timer" id="playerTimer">00:30</div>
+            <div class="rep-count" id="playerReps">0</div>
+            <div class="btn-row">
+              <button class="btn primary" id="playerStart" type="button" data-i18n="exercise_start">
+                Start
+              </button>
+              <button class="btn ghost" id="playerPause" type="button" data-i18n="exercise_pause">
+                Pauza
+              </button>
+              <button class="btn ghost" id="playerReset" type="button" data-i18n="exercise_reset">
+                Reset
+              </button>
+              <button class="btn ghost" id="playerRepPlus" type="button" data-i18n="exercise_rep_plus">
+                Rep +
+              </button>
+              <button
+                class="btn ghost"
+                id="playerRepMinus"
+                type="button"
+                data-i18n="exercise_rep_minus"
+              >
+                Rep -
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="videos" class="section reveal">
+        <div class="section-title">
+          <h2 data-i18n="videos_title">Workout videolar</h2>
+          <p data-i18n="videos_subtitle">30+ YouTube treninglar — telefon uchun qulay.</p>
+        </div>
+        <p class="hint" data-i18n="videos_hint">Videolar ko‘rinishda avtomatik yuklanadi.</p>
+        <div class="videos-grid" id="videoGrid"></div>
+      </section>
+
+      <section id="food" class="section reveal">
+        <div class="section-title">
+          <h2 data-i18n="food_title">Ovqat kaloriyasi</h2>
+          <p data-i18n="food_subtitle">Rasm yuklang, nomini yozing yoki kameradan oling.</p>
+        </div>
+        <div class="food-grid">
+          <div class="card">
+            <label>
+              <span data-i18n="food_photo_label">Rasm</span>
+              <input id="foodImage" type="file" accept="image/*" capture="environment" />
+            </label>
+            <label>
+              <span data-i18n="food_name_label">Ovqat nomi</span>
+              <input id="foodName" type="text" placeholder="Plov / Салат" />
+            </label>
+            <label>
+              <span data-i18n="food_portion_label">Porsiya (gramm)</span>
+              <input id="foodPortion" type="number" min="10" value="150" />
+            </label>
+            <button class="btn primary" id="foodLookup" type="button" data-i18n="food_find_btn">
+              Aniqlash
+            </button>
+            <p class="hint" id="foodHint"></p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="food_result_label">Natija</h3>
+            <div class="food-result" id="foodResult">—</div>
+            <h4 data-i18n="food_burn_label">Yoqish uchun</h4>
+            <div class="food-burn" id="foodBurn">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="progress" class="section reveal">
+        <div class="section-title">
+          <h2 data-i18n="progress_title">Kunlik progress</h2>
+          <p data-i18n="progress_subtitle">Kaloriya, qadam va vazn grafigi.</p>
+        </div>
+        <div class="progress-grid">
+          <div class="card">
+            <h3 data-i18n="progress_calories">Kaloriya</h3>
+            <canvas id="caloriesChart" height="160"></canvas>
+          </div>
+          <div class="card">
+            <h3 data-i18n="progress_steps">Qadamlar</h3>
+            <canvas id="stepsChart" height="160"></canvas>
+          </div>
+          <div class="card">
+            <h3 data-i18n="progress_weight">Vazn</h3>
+            <canvas id="weightChart" height="160"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="reminders" class="section reveal">
+        <div class="section-title">
+          <h2 data-i18n="reminders_title">Eslatmalar</h2>
+          <p data-i18n="reminders_subtitle">Suv va mashq vaqtlarini belgilang.</p>
+        </div>
+        <div class="reminder-grid">
+          <form id="reminderForm" class="form">
+            <label>
+              <span data-i18n="reminder_type_label">Turi</span>
+              <select id="reminderType">
+                <option value="water" data-i18n="reminder_water">Suv</option>
+                <option value="workout" data-i18n="reminder_workout">Mashq</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="reminder_time_label">Vaqt</span>
+              <input id="reminderTime" type="time" required />
+            </label>
+            <label>
+              <span data-i18n="reminder_msg_label">Xabar</span>
+              <input id="reminderMsg" type="text" placeholder="15 daqiqa mashq vaqti" />
+            </label>
+            <button class="btn primary" type="submit" data-i18n="reminder_add_btn">Qo‘shish</button>
+          </form>
+          <div class="card">
+            <h3 data-i18n="reminder_list_title">Rejalangan eslatmalar</h3>
+            <ul class="reminder-list" id="reminderList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="pwa" class="section reveal">
+        <div class="section-title">
+          <h2 data-i18n="pwa_title">Offline rejim</h2>
+          <p data-i18n="pwa_subtitle">Ma’lumotlar qurilmada, internet bo‘lmasa ham ishlaydi.</p>
+        </div>
+        <div class="card">
+          <p data-i18n="pwa_note">
+            FormaUz PWA sifatida ishlaydi: asosiy resurslar keshlanadi, shaxsiy ma’lumotlar esa
+            faqat qurilmada saqlanadi.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="footer_text">FormaUz — sog‘lom hayot uchun shaxsiy platforma.</p>
+    </footer>
+
+    <div class="assistant-dock female" id="assistantDock">
+      <button class="assistant-toggle" id="assistantToggle" type="button">AI</button>
+      <div class="assistant-avatar" aria-hidden="true">
+        <div class="avatar-body">
+          <div class="avatar-eye"></div>
+          <div class="avatar-eye"></div>
+          <div class="avatar-mouth"></div>
+        </div>
+      </div>
+      <div class="assistant-panel" id="assistantPanel">
+        <div class="assistant-header">
+          <div>
+            <h3 data-i18n="assistant_title">AI Murabbiy</h3>
+            <p data-i18n="assistant_subtitle">Savol bering, motivatsiya oling.</p>
+          </div>
+          <div class="assistant-controls">
+            <button class="pill" id="assistantGender" type="button" data-i18n="assistant_gender">
+              Jins
+            </button>
+            <button class="pill" id="assistantVoice" type="button" data-i18n="assistant_voice">
+              Ovoz
+            </button>
+          </div>
+        </div>
+        <div class="assistant-messages" id="assistantMessages"></div>
+        <form id="assistantForm" class="assistant-form">
+          <input
+            id="assistantInput"
+            type="text"
+            data-i18n-placeholder="assistant_placeholder"
+            placeholder="Savolingizni yozing..."
+            required
+          />
+          <button class="btn primary" type="submit" data-i18n="assistant_send">Yuborish</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
